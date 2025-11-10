@@ -5,7 +5,7 @@ The primary drivers behind these extensions were the following use cases:
 1) re-enable backward compatibility for older jupyterhub versions
 2) provide available docker images on the host system to be selected by users
 3) dynamic configuration changes based on the docker image being started or the current user
-4) support for the [`jupyterlab-server-timer`](https://github.com/isginf/jupyterlab-server-timer) extension
+4) support for the [`jupyterlab-server-timer`](https://github.com/tobi45/jupyterlab-server-timer) extension
 
 
 ## Re-Enable Backward Compatibility
@@ -127,7 +127,7 @@ c.DockerSpawner.volumes_modifier = SpecialVolumesModifier()
 
 ## Support for `jupyterlab-server-timer`
 
-Although you could set both environment variables using a `DockerSpawner.env_modifier`, you can simply set `DockerSpawner.server_max_age` to the maximal duration in minutes a user server runs before it is culled. See: https://github.com/isginf/jupyterlab-server-timer
+Although you could set both environment variables using a `DockerSpawner.env_modifier`, you can simply set `DockerSpawner.server_max_age` to the maximal duration in minutes a user server runs before it is culled. See: https://github.com/tobi45/jupyterlab-server-timer
 
 A sample configuration might look like this:
 

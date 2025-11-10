@@ -1,0 +1,34 @@
+# https://docs.docker.com/compose/ — https://docs.docker.com/reference/compose-file/
+name: jupyterhub-dockerspawner-ext
+services:
+  jupyterhub:
+    build:
+      args:
+        TAG: '5.4.2'   # see: https://hub.docker.com/r/jupyterhub/jupyterhub/tags
+        UID: ${UID}
+      dockerfile: dockerfile
+      target: devel
+      tags:
+        - ${DOCKER_REGISTRY}jupyterhub-dockerspawner-ext:0.5.0-jh-5.4.2
+    # image: ${DOCKER_REGISTRY}jupyterhub-ext-devel:5.4.0-ext-0.5.0
+    tty: true   # keep container running so that ide is able to connect to the dev container
+    restart: unless-stopped
+    environment:
+      # DOCKER_HOST_JUPYTERHUB: jupyterhub   # host name of the jupyterhub docker container
+      DOCKER_NETWORK_NAME: jupyterhub        # network for all spawned containers
+    networks:
+      - jupyterhub
+    ports: [ "8000:8000" ]
+    volumes:
+      - ./config/jupyterhub_config.py:/srv/jupyterhub/jupyterhub_config.py:ro         # jupyterhub config
+      # note: bind mount an empty file as sqlite database works, created with touch
+      - ./config/jupyterhub.sqlite:/srv/jupyterhub/jupyterhub.sqlite:rw               # jupyterhub database
+      # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+      - .:/workspace:cached   # the project sources
+      # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+      - /var/run/docker.sock:/var/run/docker.sock:ro    # to spawn containers with single user jupyter servers
+      - /etc/localtime:/etc/localtime:ro                # use host timezone
+
+networks:
+  jupyterhub:
+    name: jupyterhub

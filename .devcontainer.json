@@ -1,0 +1,20 @@
+{
+    // https://containers.dev/implementors/json_reference/
+    // variables are available: ${localEnv:VARIABLE_NAME:default_value}
+    "dockerComposeFile": "docker-compose.yaml",
+    "service": "jupyterhub",
+    "workspaceFolder": "/workspace",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-python.vscode-pylance",
+                "ms-python.pylint",
+                "tamasfe.even-better-toml",
+                "donjayamanne.githistory",
+                "streetsidesoftware.code-spell-checker",
+                "ms-toolsai.jupyter"
+            ]
+        }
+    }
+}

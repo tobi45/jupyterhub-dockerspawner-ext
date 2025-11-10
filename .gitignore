@@ -1,0 +1,6 @@
+# ignore files + directories
+config/
+!config/jupyterhub_config.py
+!config/start.py
+.env
+__pycache__
